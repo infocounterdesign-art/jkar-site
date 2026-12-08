@@ -4,14 +4,16 @@
 :root{
   --sqs-site-gutter:0px;
   --sqs-mobile-site-gutter:6vw;
-  --sqs-site-max-width:1500px;
+  --sqs-site-max-width:2100px;
+  --hk:min(1.2vw,25.2px); /* 제목·큰 글: 화면 폭 비례(사이트 최대 폭에서 멈춤) */
+  --pk:max(1.2vw,1rem);   /* 본문·작은 글 */
   --heading-font:"Cormorant Garamond",Garamond,"Times New Roman",serif;
   --body-font:"Palatino Linotype","Book Antiqua",Palatino,serif;
   --text:#000;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:18px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--text);font-family:var(--body-font);font-size:.9rem;line-height:1.3;
+body{margin:0;background:#fff;color:var(--text);font-family:var(--body-font);font-size:calc((.9 - 1) * var(--pk) + 1rem);line-height:1.3;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 
@@ -49,13 +51,13 @@ main>.page-section:first-child{padding-top:52.86px}
 .sqs-html-content h1,.sqs-html-content h2,.sqs-html-content h3,.sqs-html-content h4{
   font-family:var(--heading-font);font-weight:400;color:#000;line-height:0;margin:2rem 0;white-space:pre-wrap}
 .sqs-html-content .h-wrapped{line-height:1.2!important}
-.sqs-html-content h1{font-size:calc((1.7 - 1) * 1.2vw + 1rem)}
-.sqs-html-content h2{font-size:calc((1.1 - 1) * 1.2vw + 1rem)}
+.sqs-html-content h1{font-size:calc((1.7 - 1) * var(--hk) + 1rem)}
+.sqs-html-content h2{font-size:calc((1.1 - 1) * var(--hk) + 1rem)}
 .sqs-html-content h3{font-size:1rem}
-.sqs-html-content h4{font-size:calc((.8 - 1) * 1.2vw + 1rem)}
-.sqs-html-content p{margin:1rem 0;font-size:.9rem;line-height:1.3}
-.sqs-html-content p.sqsrte-large{font-size:calc((1.2 - 1) * 1.2vw + 1rem)}
-.sqs-html-content p.sqsrte-small{font-size:.8rem}
+.sqs-html-content h4{font-size:calc((.8 - 1) * var(--hk) + 1rem)}
+.sqs-html-content p{margin:1rem 0;font-size:calc((.9 - 1) * var(--pk) + 1rem);line-height:1.3}
+.sqs-html-content p.sqsrte-large{font-size:calc((1.2 - 1) * var(--hk) + 1rem)}
+.sqs-html-content p.sqsrte-small{font-size:calc((.8 - 1) * var(--pk) + 1rem)}
 .sqs-html-content>:first-child{margin-top:0}
 .sqs-html-content>:last-child{margin-bottom:0}
 .sqs-html-content a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
