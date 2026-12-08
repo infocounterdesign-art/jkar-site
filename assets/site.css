@@ -7,7 +7,7 @@
   --sqs-site-max-width:2100px;
   --hk:min(1.2vw,25.2px); /* 제목·큰 글: 화면 폭 비례(사이트 최대 폭에서 멈춤) */
   --pk:max(1.2vw,1rem);   /* 본문·작은 글 */
-  --heading-font:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --heading-font:"Cormorant Garamond"; /* 원본과 같게: 한글은 기본 글꼴(맑은 고딕 등)로 */
   --body-font:"Palatino Linotype","Book Antiqua",Palatino,serif;
   --text:#000;
 }
@@ -18,7 +18,7 @@ body{margin:0;background:#fff;color:var(--text);font-family:var(--body-font);fon
 img,video{display:block;max-width:100%}
 
 /* ---------- header ---------- */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;height:52.86px;
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;height:calc(49.32px + .24375vw);
   display:flex;justify-content:center;align-items:flex-start;transition:transform .3s ease}
 .site-header.hide{transform:translateY(-100%)}
 .site-header .logo img{width:20px;height:auto;margin-top:1px}
@@ -34,7 +34,7 @@ main{padding-top:0}
 .page-section.va-bottom.pad-small .content-wrapper{padding-top:6.6vmax;padding-bottom:0}
 .page-section.va-bottom.pad-medium .content-wrapper{padding-top:13.2vmax;padding-bottom:0}
 .page-section.va-bottom.pad-large .content-wrapper{padding-top:20vmax;padding-bottom:0}
-main>.page-section:first-child{padding-top:52.86px}
+main>.page-section:first-child{padding-top:calc(49.32px + .24375vw)}
 
 /* ---------- sections ---------- */
 .page-section{position:relative;display:flex;flex-direction:column;justify-content:center}
