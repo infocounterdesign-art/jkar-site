@@ -18,6 +18,14 @@
       if (!src) return; e.preventDefault(); lb.querySelector('img').src = src; lb.classList.add('on');
     });
   });
+  /* 영상: 가운데 재생 단추 */
+  d.querySelectorAll('.cl-video').forEach(function (b) {
+    var v = b.querySelector('video'); if (!v || v.autoplay) return;
+    v.controls = false;
+    var p = d.createElement('button'); p.type = 'button'; p.className = 'cl-play'; p.setAttribute('aria-label', 'Play'); b.appendChild(p);
+    p.addEventListener('click', function () { v.play(); });
+    v.addEventListener('play', function () { p.style.display = 'none'; v.controls = true; });
+  });
   /* 슬라이드쇼 */
   d.querySelectorAll('.sqs-gallery-block-slideshow').forEach(function (c) {
     var slides = [].slice.call(c.querySelectorAll('.sqs-gallery > .slide'));
@@ -50,9 +58,8 @@
     masons.forEach(function (g) {
       var p = props(g), w = g.querySelector('.gallery-masonry-wrapper'); if (!w) return;
       var cols = W <= 576 ? 2 : W <= 768 ? 3 : W <= 992 ? 4 : (p.numColumns || 3);
-      var cs = getComputedStyle(d.documentElement);
-      var pad = p.width === 'inset' ? (parseFloat(cs.getPropertyValue(W < 768 ? '--sqs-mobile-site-gutter' : '--sqs-site-gutter')) || 0) * (W < 768 ? W / 100 : 1) : 0;
-      var gut = p.gutter || 0, cw = (w.clientWidth - pad * 2 - gut * (cols - 1)) / cols, hs = [];
+      var cs = getComputedStyle(w), pad = 0, iw = w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var gut = p.gutter || 0, cw = (iw - gut * (cols - 1)) / cols, hs = [];
       for (var i = 0; i < cols; i++) hs.push(0);
       [].forEach.call(w.querySelectorAll('.gallery-masonry-item'), function (it) {
         var im = it.querySelector('img'), dim = ((im && im.getAttribute('data-image-dimensions')) || '1x1').split('x');
@@ -64,7 +71,8 @@
       w.style.height = Math.max.apply(null, hs) - (gut || 0) + 'px';
     });
   }
-  layout(); addEventListener('resize', layout);
+  layout(); layout(); addEventListener('resize', layout);
+  if (window.ResizeObserver) { var lw = 0; new ResizeObserver(function () { var n = d.documentElement.clientWidth; if (n !== lw) { lw = n; layout(); } }).observe(d.body); }
 
   /* 가로 띠(slider) */
   d.querySelectorAll('.sqs-gallery-block-slider').forEach(function (c) {

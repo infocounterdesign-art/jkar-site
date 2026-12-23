@@ -115,3 +115,5 @@ main>.page-section:first-child{padding-top:calc(49.32px + .24375vw)}
 .pdf-scroll img{display:block;width:74.6%;height:auto;margin:0 auto 12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .pdf-pop{position:absolute;top:12px;right:18px;width:40px;height:40px;background:#0c0c0d;display:flex;align-items:center;justify-content:center;z-index:2}
 .pdf-pop:hover{background:#2a2a2b}
+/* 책 소개(/timbercraft) 목록: 원본 줄 사이 .5em */
+.page-timbercraft .sqs-html-content li p{margin-top:.5em;margin-bottom:.5em}
