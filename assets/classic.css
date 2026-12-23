@@ -1,5 +1,6 @@
 /* jk-ar 숨은 페이지(원본 배치, page.shell = classic): 원본 Squarespace 스크립트가 하던 일을 CSS로 */
-.cl-page{overflow-x:hidden}
+.cl-page .site-header .header-inner{all:unset;display:block}
+.cl-page .site-header .logo{all:unset;display:block;cursor:pointer}
 /* 이미지 블록 */
 .cl-page .sqs-block[data-definition-name="website.components.imageLayout"] .image-block-outer-wrapper{width:100%}
 .cl-page .sqs-block[data-definition-name="website.components.imageLayout"] .design-layout-inline .sqs-image-shape-container-element img,
