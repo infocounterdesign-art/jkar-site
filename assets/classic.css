@@ -61,3 +61,12 @@
 .cl-lb img{max-width:92vw;max-height:92vh;object-fit:contain}
 /* 게시판 다음 쪽 */
 .cl-page .cl-pages > [hidden]{display:none!important}
+/* 편집기 화면(스크립트 없음)에서도 갤러리 모양이 나오게 */
+.cl-page .gallery-grid--layout-grid .gallery-grid-wrapper{grid-template-columns:repeat(3,1fr);gap:.05vw}
+.cl-page .gallery-masonry-wrapper:not([style]){display:flex;flex-wrap:wrap}
+.cl-page .gallery-masonry-wrapper:not([style]) .gallery-masonry-item{position:static;width:20%}
+@media (max-width:768px){.cl-page .gallery-grid--layout-grid .gallery-grid-wrapper{grid-template-columns:repeat(2,1fr)}
+.cl-page .gallery-masonry-wrapper:not([style]) .gallery-masonry-item{width:50%}}
+.cl-page .sqs-gallery-block-slider .sqs-gallery:not(:has(.sqs-wrapper)){height:auto;padding:0;aspect-ratio:2/1;display:flex}
+.cl-page .sqs-gallery-block-slider .sqs-gallery:not(:has(.sqs-wrapper))>img{height:100%;width:auto;flex:none;max-width:none}
+.cl-page .sqs-gallery-block-slideshow .sqs-gallery:not(:has(.slide.on)) .slide:first-child{opacity:1}
