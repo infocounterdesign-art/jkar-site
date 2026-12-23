@@ -1,0 +1,46 @@
+/* jk-ar 숨은 페이지(원본 배치, page.shell = classic): 원본 Squarespace 스크립트가 하던 일을 CSS로 */
+.cl-page{overflow-x:hidden}
+/* 이미지 블록 */
+.cl-page .sqs-block[data-definition-name="website.components.imageLayout"] .image-block-outer-wrapper{width:100%}
+.cl-page .sqs-block[data-definition-name="website.components.imageLayout"] .design-layout-inline .sqs-image-shape-container-element img,
+.cl-page .sqs-block[data-definition-name="website.components.imageLayout"] .sqs-image-shape-container-element.content-fill img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.cl-page .sqs-block-image-button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:inherit;font:inherit;color:inherit}
+/* 영상 */
+.cl-page .cl-video{position:relative;width:100%}
+.cl-page .cl-video video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.cl-page .sqs-video-wrapper,.cl-page .sqs-video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+/* 갤러리: 격자 */
+.cl-page .sqs-gallery-container[style*="--gp"] .sqs-gallery-design-grid{margin-right:calc(-1 * var(--gp))}
+.cl-page .sqs-gallery-container[style*="--gp"] .slide{float:left;width:calc(100% / var(--gcols))}
+.cl-page .sqs-gallery-container[style*="--gp"] .slide .margin-wrapper{margin:0 var(--gp) var(--gp) 0}
+.cl-page .sqs-gallery-container[style*="--gp"] .slide .image-slide-anchor{display:block;position:relative;height:0;padding-bottom:var(--ga);overflow:hidden}
+.cl-page .sqs-gallery-container[style*="--gp"] .slide .thumb-image{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:var(--gf,cover)}
+.cl-page .sqs-gallery-container[style*="--gp"] .sqs-gallery-design-grid::after{content:"";display:block;clear:both}
+/* 갤러리: 슬라이드쇼 */
+.cl-page .sqs-gallery-block-slideshow .sqs-gallery{position:relative;padding-bottom:66.6667%;overflow:hidden}
+.cl-page .sqs-gallery-block-slideshow .slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:pointer}
+.cl-page .sqs-gallery-block-slideshow .slide.on{opacity:1;z-index:1}
+.cl-page .sqs-gallery-block-slideshow .slide img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:var(--gf,cover)}
+.cl-page .sqs-block-gallery .sqs-gallery-thumbnails{display:flex;justify-content:flex-start;height:var(--ts,60px);margin-top:var(--tm,20px);overflow:hidden}
+.cl-page .sqs-block-gallery .sqs-gallery-thumbnails img{height:100%;width:auto;opacity:.5;cursor:pointer;display:block}
+.cl-page .sqs-block-gallery .sqs-gallery-thumbnails img.on{opacity:1}
+/* 갤러리: 가로 띠(slider) */
+.cl-page .sqs-gallery-block-slider{position:relative}
+.cl-page .sqs-gallery-block-slider .sqs-gallery{position:relative;overflow:hidden;height:0;padding-bottom:var(--sar,50%)}
+.cl-page .sqs-gallery-block-slider .sqs-wrapper{position:absolute;top:0;left:0;height:100%;display:flex;flex-wrap:nowrap;transition:transform .6s ease}
+.cl-page .sqs-gallery-block-slider .sqs-wrapper img{height:100%;width:auto;flex:none;display:block;max-width:none}
+/* 슬라이드 화살표 */
+.cl-page .sqs-gallery-controls a{position:absolute;top:50%;z-index:2;width:44px;height:60px;margin-top:-30px;background:rgba(0,0,0,.12);cursor:pointer;display:block}
+.cl-page .sqs-gallery-controls a.previous{left:0}
+.cl-page .sqs-gallery-controls a.next{right:0}
+.cl-page .sqs-gallery-controls a::before{content:"";position:absolute;top:50%;left:50%;width:12px;height:12px;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:translate(-30%,-50%) rotate(45deg)}
+.cl-page .sqs-gallery-controls a.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.cl-page .sqs-gallery-block-slider .sqs-gallery-meta-container{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.cl-page .sqs-gallery-block-slider .sqs-gallery-controls a{pointer-events:auto}
+/* 크게 보기 */
+.cl-page [data-lb]{cursor:zoom-in}
+.cl-lb{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.cl-lb.on{display:flex}
+.cl-lb img{max-width:92vw;max-height:92vh;object-fit:contain}
+/* 게시판 다음 쪽 */
+.cl-page .cl-pages > [hidden]{display:none!important}
