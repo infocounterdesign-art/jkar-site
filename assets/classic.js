@@ -35,6 +35,37 @@
     if (n) n.addEventListener('click', function () { show(cur + 1); });
     show(0);
   });
+  /* 갤러리 섹션: 격자 */
+  var props = function (g) { try { return JSON.parse(g.getAttribute('data-props') || '{}'); } catch (e) { return {}; } };
+  var grids = [].slice.call(d.querySelectorAll('.gallery-grid--layout-grid'));
+  var masons = [].slice.call(d.querySelectorAll('.gallery-masonry'));
+  function layout() {
+    var W = innerWidth;
+    grids.forEach(function (g) {
+      var p = props(g), w = g.querySelector('.gallery-grid-wrapper'); if (!w) return;
+      var cols = W <= 768 ? Math.min(2, p.numColumns || 3) : (p.numColumns || 3), gap = (p.gutter || 0) * 0.05 + 'vw';
+      w.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)'; w.style.columnGap = gap; w.style.rowGap = gap;
+    });
+    /* 벽돌쌓기(masonry): 가장 짧은 칸에 차례로 */
+    masons.forEach(function (g) {
+      var p = props(g), w = g.querySelector('.gallery-masonry-wrapper'); if (!w) return;
+      var cols = W <= 576 ? 2 : W <= 768 ? 3 : W <= 992 ? 4 : (p.numColumns || 3);
+      var cs = getComputedStyle(d.documentElement);
+      var pad = p.width === 'inset' ? (parseFloat(cs.getPropertyValue(W < 768 ? '--sqs-mobile-site-gutter' : '--sqs-site-gutter')) || 0) * (W < 768 ? W / 100 : 1) : 0;
+      var gut = p.gutter || 0, cw = (w.clientWidth - pad * 2 - gut * (cols - 1)) / cols, hs = [];
+      for (var i = 0; i < cols; i++) hs.push(0);
+      [].forEach.call(w.querySelectorAll('.gallery-masonry-item'), function (it) {
+        var im = it.querySelector('img'), dim = ((im && im.getAttribute('data-image-dimensions')) || '1x1').split('x');
+        var h = cw * dim[1] / dim[0], k = hs.indexOf(Math.min.apply(null, hs));
+        it.style.width = cw + 'px'; it.querySelector('.gallery-masonry-item-wrapper').style.height = h + 'px';
+        it.style.transform = 'translate3d(' + (pad + k * (cw + gut)) + 'px,' + hs[k] + 'px,0)';
+        hs[k] += h + gut;
+      });
+      w.style.height = Math.max.apply(null, hs) - (gut || 0) + 'px';
+    });
+  }
+  layout(); addEventListener('resize', layout);
+
   /* 가로 띠(slider) */
   d.querySelectorAll('.sqs-gallery-block-slider').forEach(function (c) {
     var g = c.querySelector('.sqs-gallery'); if (!g) return;
